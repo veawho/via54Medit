@@ -1,3 +1,15 @@
+<!-- via54Lab-brand-header:start -->
+<div align="center">
+  <img src="./assets/via54-icon-128.png?v=62" alt="via54Medit" width="64" height="64" />
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-mark-dark.svg?v=71" />
+    <img src="./assets/via54lab-mark.svg?v=71" alt="54" height="36" />
+  </picture>
+  <p><strong>via54Medit</strong></p>
+</div>
+<!-- via54Lab-brand-header:end -->
+
 # via54Medit (中文 README)
 
 > **🌐 语言 / Language**: [🇨🇳+🇺🇸 双语主文档 (bilingual main)](./README.md) | [🇺🇸 English](./README_EN.md) | [🇨🇳 中文版](#) (current)
@@ -196,3 +208,15 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 
 **作者**: 巫师叔叔 (via54)
 **创建**: 2026-06-09
+
+<!-- via54Lab-brand-footer:start -->
+<br/>
+---
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg?v=71" />
+    <img src="./assets/via54lab-lockup-horizontal.svg?v=71" alt="via54Lab · Scalable Automation Lab" height="30" />
+  </picture>
+  <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
+</div>
+<!-- via54Lab-brand-footer:end -->

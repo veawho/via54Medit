@@ -1,14 +1,13 @@
 <!-- via54Lab-brand-header:start -->
 <div align="center">
-  <img src="./assets/via54-icon-128.png" width="84" height="84" alt="via54Medit icon" />
-  <br />
+  <img src="./assets/via54-icon-128.png?v=62" alt="via54Medit" width="64" height="64" />
+  <br/>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg" />
-    <img src="./assets/via54lab-lockup-horizontal.svg" height="34" alt="via54Lab · Scalable Automation Lab" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-mark-dark.svg?v=71" />
+    <img src="./assets/via54lab-mark.svg?v=71" alt="54" height="36" />
   </picture>
-  <p><sub>Part of the <b>via54Lab · Scalable Automation Lab</b> Ecosystem · <a href="https://github.com/veawho">Explore All Tools</a></sub></p>
+  <p><strong>via54Medit</strong></p>
 </div>
-
 <!-- via54Lab-brand-header:end -->
 
 <div align="center">
@@ -228,3 +227,15 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 
 - **双许可 / Dual license**：核心源码 [AGPL-3.0](LICENSE-AGPL-3.0)；模板、配置与文档 [MIT](LICENSE-MIT)
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CITATION.cff](CITATION.cff)
+
+<!-- via54Lab-brand-footer:start -->
+<br/>
+---
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg?v=71" />
+    <img src="./assets/via54lab-lockup-horizontal.svg?v=71" alt="via54Lab · Scalable Automation Lab" height="30" />
+  </picture>
+  <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
+</div>
+<!-- via54Lab-brand-footer:end -->
