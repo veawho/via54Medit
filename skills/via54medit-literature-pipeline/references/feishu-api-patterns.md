@@ -1,7 +1,7 @@
 # 飞书 API 调用模式(2026-08-14 实测沉淀)
 
 > 用途: 在线表创建/写入/授权/公开、docx 文档发布。
-> 凭据: app_id=`cli_aa93fb63c1b9dcc7`, app_secret 从 `~/.hermes/config.yaml` 的 `gateway.platforms.feishu.app_secret` 读取(安全: 不回显)。
+> 凭据: app_id=`<FEISHU_APP_ID>`, app_secret 从 `~/.hermes/config.yaml` 的 `gateway.platforms.feishu.app_secret` 读取(安全: 不回显)。
 > 用户 open_id: `ou_83cf959d09334d3d1585d332fc4a15ce`(授权对象)。
 
 ## 1. tenant_access_token

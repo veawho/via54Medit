@@ -8,7 +8,7 @@ import json, urllib.request, csv, sys
 from pathlib import Path
 
 BASE = project_paths.TMA_ROOT
-APP_ID = os.environ.get('FEISHU_APP_ID', 'cli_aa93fb63c1b9dcc7')
+APP_ID = os.environ.get('FEISHU_APP_ID', '<FEISHU_APP_ID>')
 USER_OPEN_ID = os.environ.get('FEISHU_USER_OPEN_ID', 'ou_83cf959d09334d3d1585d332fc4a15ce')
 
 def api(method, url, body=None, token=None):
