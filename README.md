@@ -21,7 +21,7 @@
 <!-- via54Lab-growth-cta:end -->
 
 <!-- via54Lab-tagline:start -->
-> **用大白话搜三大医学库，去重评级顺手出稿。**
+> **用大白话搜三大医学库，自动去重、评级、出稿，一步到位。**
 >
 > *Search three medical databases in plain words. Graded, deduped, ready to cite.*
 <!-- via54Lab-tagline:end -->
