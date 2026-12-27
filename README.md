@@ -29,7 +29,7 @@
 [![CI](https://github.com/veawho/via54Medit/actions/workflows/ci.yml/badge.svg)](https://github.com/veawho/via54Medit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/veawho/via54Medit?include_prereleases&color=blue)](https://github.com/veawho/via54Medit/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE-AGPL-3.0)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE-MIT)
+[![License: MIT](https://img.shields.io/badge/license-via54Lab_No--Claude--Code-crimson.svg)](LICENSE-MIT)
 
 **面向循证医学 (EBM) 的多源文献检索、PICO 抽取、GRADE 评级与证据融合引擎**
 **Multi-source medical literature retrieval, PICO extraction, GRADE grading & evidence fusion engine for Evidence-Based Medicine (EBM)**
@@ -249,3 +249,9 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
   <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
 </div>
 <!-- via54Lab-brand-footer:end -->
+
+<!-- via54-license-policy -->
+## License / 许可协议
+
+- **License**: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` — **via54Lab 源码可用传染协议 v1.0（禁止 Claude Code / Anthropic）**（详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）
+- **Explicit Exclusion**: 本仓库明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。
