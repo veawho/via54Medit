@@ -191,9 +191,9 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 
 ## 📄 License & Community Standards
 
-- **Dual Licensing**:
-  - Core Codebase: [AGPL-3.0 License](LICENSE-AGPL-3.0)
-  - Templates, Configs, and Documentation: [MIT License](LICENSE-MIT)
+- **Dual Licensing** (MIT is the default):
+  - [MIT License](LICENSE) — the default for the whole repository
+  - [via54Lab SAL v1.0 (Anti-Claude-Code)](LICENSE-SAL) — optional, see [LICENSING.md](LICENSING.md)
 - **Code of Conduct**: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - **Contribution Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Security Policy**: [SECURITY.md](SECURITY.md)

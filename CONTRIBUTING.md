@@ -82,5 +82,5 @@ To ensure via54Medit runs reliably across Windows, macOS, and Linux:
 ## Licensing
 
 By contributing to via54Medit, you agree that your contributions will be licensed under the project's dual license:
-- AGPL-3.0 for core codebase
-- MIT for configs, templates, and documentation
+- MIT (default) — covering the codebase, configs, templates, and documentation
+- or the via54Lab Source-Available SAL v1.0 (Anti-Claude-Code Edition), at the user's option — see LICENSING.md

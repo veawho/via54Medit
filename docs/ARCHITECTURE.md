@@ -25,7 +25,7 @@
 | 核心 | 确定性模板引擎 | 语义路由 + 证据融合 |
 | 形态 | CLI + MCP | CLI + MCP（一致） |
 | 语言 | Go + Rust + JS(1) | Go + Shell + Rust（一致） |
-| 许可 | MIT + AGPL-3.0 | MIT + AGPL-3.0（一致） |
+| 许可 | MIT / SAL 双授权 | MIT / SAL 双授权（一致） |
 | Embedder | 插件式（默认 bge-m3） | **可借鉴 via54Design**——但 via54Medit **不强制依赖**，见 §21 独立运行原则 |
 | VectorStore | 插件式（默认 Qdrant） | **可借鉴 via54Design**——但 via54Medit **不强制依赖**，见 §21 |
 | 跨项目包 | `github.com/veawho/via54Design` | **可选依赖**——若 via54Design 仓库 ready 则 import；否则 via54Medit hand-roll 等价接口（见 §17 / §21） |

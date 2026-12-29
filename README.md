@@ -34,8 +34,8 @@
 
 [![CI](https://github.com/veawho/via54Medit/actions/workflows/ci.yml/badge.svg)](https://github.com/veawho/via54Medit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/veawho/via54Medit?include_prereleases&color=blue)](https://github.com/veawho/via54Medit/releases)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE-AGPL-3.0)
-[![License: MIT](https://img.shields.io/badge/license-via54Lab_No--Claude--Code-crimson.svg)](LICENSE-MIT)
+[![License: MIT OR SAL](https://img.shields.io/badge/license-MIT%20OR%20SAL-blue.svg)](LICENSING.md)
+[![via54Lab SAL optional](https://img.shields.io/badge/SAL-Anti--Claude--Code-crimson.svg)](LICENSE-SAL)
 
 **面向循证医学 (EBM) 的多源文献检索、PICO 抽取、GRADE 评级与证据融合引擎**
 **Multi-source medical literature retrieval, PICO extraction, GRADE grading & evidence fusion engine for Evidence-Based Medicine (EBM)**
@@ -245,7 +245,7 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 
 ## 📄 开源许可与规范 / License & Conduct
 
-- **双许可 / Dual license**：核心源码 [AGPL-3.0](LICENSE-AGPL-3.0)；模板、配置与文档 [MIT](LICENSE-MIT)
+- **双授权 / Dual license**：默认 [MIT](LICENSE)（全仓库）；亦可选择 [via54Lab SAL v1.0（Anti-Claude-Code）](LICENSE-SAL)。选择规则见 [LICENSING.md](LICENSING.md)
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CITATION.cff](CITATION.cff)
 
 <!-- via54Lab-brand-footer:start -->
@@ -263,5 +263,9 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 <!-- via54-license-policy -->
 ## License / 许可协议
 
-- **License**: `LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0` — **via54Lab 源码可用传染协议 v1.0（禁止 Claude Code / Anthropic）**（详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）
-- **Explicit Exclusion**: 本仓库明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。
+本项目采用 **双授权（dual licensing）**，可任选其一：
+
+- **MIT License（默认）**：OSI 认可许可证，全文见 [LICENSE](./LICENSE)。允许商业使用、修改、分发、再许可，仅需保留版权与许可声明；选择本协议不受下方排除条款约束。
+- **via54Lab Source-Available Copyleft License v1.0（Anti-Claude-Code Edition）**：`LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`，全文见 [LICENSE-SAL](./LICENSE-SAL) 与 [NOTICE](./NOTICE)。明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。
+
+除在分发或部署时明确声明采用 SAL 外，默认按 MIT 协议使用。详见 [LICENSING.md](./LICENSING.md)。

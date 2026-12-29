@@ -82,7 +82,7 @@ nfpms:
       - apk
     maintainer: 巫师叔叔 <via54@example.com>
     description: Multi-Source Medical Literature Router for Evidence-Based Medicine
-    license: AGPL-3.0
+    license: MIT
     section: science
     priority: optional
     dependencies:

@@ -29,7 +29,7 @@
 - via54Design = 创意设计 (确定性模板引擎)
 - **via54Medit = 医学循证 (语义路由 + 证据融合)**
 - 共享同一套基础层：embedder / vectorstore / llm / config / log
-- 同一组织 (veawho)、双许可 (MIT + AGPL-3.0)、同一形态 (MCP + CLI)
+- 同一组织 (veawho)、双授权 (MIT / SAL)、同一形态 (MCP + CLI)
 
 ## 适用场景
 
@@ -201,8 +201,8 @@ chmod +x uninstall.sh && ./uninstall.sh --clean-repo
 
 ## 许可
 
-- 源码: AGPL-3.0
-- 模板/配置/文档: MIT
+- 默认：MIT（全仓库）
+- 可选：via54Lab SAL v1.0（Anti-Claude-Code），见 LICENSING.md
 
 ---
 

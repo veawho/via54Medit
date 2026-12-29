@@ -12,7 +12,7 @@
 - **作者**: 巫师叔叔 (via54) + Hermes Agent
 - **GitHub**: github.com/veawho/via54Medit (private)
 - **本地路径**: `G:\agent\developments\via54Medit\`
-- **许可**: MIT (templates/configs/docs) + AGPL-3.0 (source code)
+- **许可**: MIT / via54Lab SAL 双授权（默认 MIT，可选 SAL 禁 Claude Code），见 `LICENSING.md`
 - **依赖**: github.com/veawho/via54Design（**可选借鉴**,非强制 — 2026-06-24 修订,见 ARCHITECTURE §21）
 
 ## 技术栈
@@ -39,7 +39,7 @@
 
 1. **第一性铁律验证**: 不接受"理论可行"，必须有可运行示例
 2. **批量全修**: 一次给完整修复方案，不分步询问
-3. **AGPL-3.0 + MIT 双许可**: 源码 AGPL, 模板/配置 MIT
+3. **MIT + via54Lab SAL 双授权**: 默认为 MIT，可选 SAL（含禁 Claude Code 条款），见 `LICENSING.md`
 4. **全平台思维**: 主动考虑 macOS / Linux / Windows
 5. **结构化输出**: 表格、清单、决策树；少用 bullet soup
 6. **拒绝试错式**: 先穷尽诊断再行动

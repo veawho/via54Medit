@@ -3,8 +3,8 @@
     "description": "Multi-Source Medical Literature Router for Evidence-Based Medicine",
     "homepage": "https://github.com/veawho/via54Medit",
     "license": {
-        "identifier": "AGPL-3.0",
-        "url": "https://github.com/veawho/via54Medit/blob/main/LICENSE-AGPL-3.0"
+        "identifier": "MIT",
+        "url": "https://github.com/veawho/via54Medit/blob/main/LICENSE"
     },
     "suggest": {
         "git": "needed for full git history access (medit uses git for version stamping in some commands)"

@@ -78,7 +78,9 @@ make build                # 产出 bin/medit 与 bin/medit-mcp（Windows 带 .ex
 - [`AGENTS.md`](AGENTS.md) — 面向 agent 的仓库约定
 - [`SECURITY.md`](SECURITY.md) — 安全策略
 - [`docs/DEPLOY.md`](docs/DEPLOY.md) — 部署说明
-- [`LICENSE`](LICENSE) — 根许可证全文与 SPDX 标识符（Copyleft 变体，仓库级生效）
+- [`LICENSE`](LICENSE) — 根许可证（MIT 全文，默认授权）
+- [`LICENSE-SAL`](LICENSE-SAL) — via54Lab SAL 全文（可选授权，含禁 Claude Code 条款）
+- [`LICENSING.md`](LICENSING.md) — 双授权选择规则
 - [`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0) — AGPL-3.0 文本副本（历史/兼容用途，适用范围以文件内容为准）
 - [`LICENSE-MIT`](LICENSE-MIT) — MIT 文本副本（历史/兼容用途，适用范围以文件内容为准）
 - [`NOTICE`](NOTICE) — 第三方组件与归属声明
@@ -97,6 +99,8 @@ make build                # 产出 bin/medit 与 bin/medit-mcp（Windows 带 .ex
 
 ## 许可证
 
-- SPDX 标识符：`LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
-- 全文：[`LICENSE`](LICENSE)（本仓库根目录；以上述标识符为准）
-- 商用/二次分发前请阅读 `LICENSE` 全文，注意其中对特定 AI 编码助手的使用限制条款。
+- 双授权（dual licensing）：**MIT（默认）** 或 **via54Lab Source-Available Copyleft License v1.0（Anti-Claude-Code Edition）**，可任选其一。
+- MIT 全文：[`LICENSE`](LICENSE)；SAL 全文：[`LICENSE-SAL`](LICENSE-SAL)；双授权说明：[`LICENSING.md`](LICENSING.md)。
+- SPDX：`MIT OR LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
+- `LICENSE-AGPL-3.0` 与 `LICENSE-MIT` 为历史文件，适用范围以文件内容为准，当前授权以根 `LICENSE`／`LICENSE-SAL` 为准。
+- 未在分发或部署时明确声明采用 SAL 的，默认按 MIT 协议使用。
