@@ -1,0 +1,102 @@
+# via54Medit
+
+> via54Medit 是医学文献检索、证据评级与 HLO（Human-in-the-loop Orchestration）医学证据平台的 Go 实现，`medit-mcp` 作为 MCP server 通过 stdio 暴露 8 个工具（4 个核心检索/评级 + 4 个 HLO 工具），其中 4 个 HLO 工具依赖**仓库外的 Python 脚本与本地数据文件**，克隆后不配置无法调用。
+
+- MCP 传输：stdio（JSON-RPC 2.0；协议走 stdout，日志走 stderr）
+- MCP 入口：`cmd/medit-mcp/main.go`
+- 工具总数：8（只读 6 / 非只读 2）
+- 说明：本文所有相对路径均以仓库根为基准；工具名与读写属性直接从源码核对，不采用 README 宣传口径。
+
+## MCP 工具
+
+| 工具 | 用途 | 读写 |
+|---|---|---|
+| `medit_ask` | 临床问题经 PubMed/OpenAlex/Semantic Scholar 三源检索融合，可选 LLM 摘要，返回 EvidencePackage | 只读（联网） |
+| `medit_pico` | Phase 3 占位实现：原样回传问题，`PICO` 恒为 null | 只读 |
+| `medit_grade` | Phase 3 占位实现：恒返回 `grade='B'` 与 `Phase 3 not yet implemented` | 只读 |
+| `medit_anno2ppt` | Phase 3 占位实现：只返回将来生成的 PPTX 路径，文件不会创建 | 只读 |
+| `medit_hlo_ask` | HLO 自然语言入口：1 句话 = 1 次执行，14 意图路由，转调外部 `hlo_nlu_v2.py` | 写（外部脚本） |
+| `medit_hlo_truth` | 查询 HLO 字段真值表（160 Row DOI + Author ground truth） | 只读 |
+| `medit_hlo_audit` | 32 Producer 白名单 PDF 真伪鉴定，调 `hlo_nlu_v2.py` 审计模式做 179 PDF 分类 | 只读 |
+| `medit_hlo_corr` | 自然语言修正自升级：14+ 意图 NLU 路由，描述称写 SQLite 与 `MEMORY.md` | 写（外部脚本） |
+
+## 安装与启动
+
+### 本地构建与 stdio 启动
+
+```bash
+make build                # 产出 bin/medit 与 bin/medit-mcp（Windows 带 .exe）
+./bin/medit-mcp           # 无参数即 stdio 模式
+```
+
+- 等价单目标构建：`CGO_ENABLED=0 go build -o bin/medit-mcp ./cmd/medit-mcp`。
+- `bin/` 目录不随仓库提交，需先构建；README 中提到的 `bin/medit-mcp` 即此构建产物。
+- MCP 客户端配置示例：
+
+```json
+{"mcpServers":{"via54medit":{"command":"/abs/path/via54Medit/bin/medit-mcp","env":{"HLO_DIR":"/abs/path/HLO_design","HLO_PYTHON":"python3.11"}}}}
+```
+
+### 无 Dockerfile
+
+本仓库不提供 `Dockerfile`；容器化需自行以 Go 1.26 构建并挂载 HLO 脚本目录与真值表缓存目录。
+
+### 外部依赖（克隆后必读，否则 4 个 HLO 工具调不通）
+
+| 依赖 | 解析顺序（源码实测） | 缺失后果 |
+|---|---|---|
+| `hlo_nlu_v2.py` 外部 Python 脚本 | `$HLO_DIR/hlo_nlu_v2.py` → `$HOME/HLO_design/hlo_nlu_v2.py` → `./hlo_nlu_v2.py` | `medit_hlo_ask`/`medit_hlo_audit`/`medit_hlo_corr` 直接返回执行失败 |
+| Python 解释器 | `$HLO_PYTHON` → `foundation.ResolvePython(nil)` → `python3.11` | 同上 |
+| SQLite 数据库 | 由 `hlo_nlu_v2.py` 自行管理（位于脚本同目录），Go 侧不直接打开 | `medit_hlo_corr` 的修正记录无法落库 |
+| `lit_truth.json` 真值表 | `$VIA54_LIT_TRUTH_PATH` → `$HOME/.via54medit/cache/lit_truth.json` | `medit_hlo_truth` 返回空表 |
+
+- 脚本路径解析见 `cmd/medit-mcp/main.go`（`hloRunPython` 与 `truthPath` 两处），编排逻辑见 `internal/source/hlo_orchestrator.go`。
+- 本仓库自身的检索存储位于 `~/.medit/`（`qa`、`fts5.db`、`pdfs`、`audit`，见 `internal/foundation/config.go`），与 HLO 的 `~/.via54medit/` 是两个独立目录。
+
+## 环境变量
+
+| 变量 | 作用 | 必要性 |
+|---|---|---|
+| `HLO_DIR` | 指向存放 `hlo_nlu_v2.py` 的目录（HLO 工具必需） | HLO 工具必需 |
+| `HLO_PYTHON` | 运行 `hlo_nlu_v2.py` 的 Python 解释器（缺省回退 python3.11） | 推荐 |
+| `VIA54_LIT_TRUTH_PATH` | `lit_truth.json` 真值表路径（缺省 `~/.via54medit/cache/lit_truth.json`） | HLO truth 必需 |
+| `LLM_PROVIDER` | LLM 提供方；设置后 `medit_ask` 才会生成 LLM 摘要 | 可选 |
+| `LLM_ENDPOINT` | LLM endpoint | 可选 |
+| `LLM_MODEL` | LLM 模型名 | 可选 |
+| `LLM_API_KEY` | LLM 密钥 | 可选 |
+| `HOME` | 用于推导 `~/.via54medit/cache/lit_truth.json` 与 `~/.medit/` 存储 | 系统提供 |
+| `LARK_CLI` | 飞书 CLI 路径（`integrations/feishu/` 与 CLI 子命令使用，MCP 工具不读取） | 可选 |
+| `FEISHU_APP_ID` | 飞书应用 ID（脚本与集成使用） | 可选 |
+| `FEISHU_APP_SECRET` | 飞书应用密钥（脚本与集成使用） | 可选 |
+
+## 关键文档入口
+
+- [`README.md`](README.md) — 中文主文档
+- [`README_EN.md`](README_EN.md) — 英文文档
+- [`README.zh-CN.md`](README.zh-CN.md) — 简体中文文档
+- [`CHANGELOG.md`](CHANGELOG.md) — 版本变更记录
+- [`AGENTS.md`](AGENTS.md) — 面向 agent 的仓库约定
+- [`SECURITY.md`](SECURITY.md) — 安全策略
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — 部署说明
+- [`LICENSE`](LICENSE) — 根许可证全文与 SPDX 标识符（Copyleft 变体，仓库级生效）
+- [`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0) — AGPL-3.0 文本副本（历史/兼容用途，适用范围以文件内容为准）
+- [`LICENSE-MIT`](LICENSE-MIT) — MIT 文本副本（历史/兼容用途，适用范围以文件内容为准）
+- [`NOTICE`](NOTICE) — 第三方组件与归属声明
+- [`glama.json`](glama.json) — Glama 目录元数据
+- [`Makefile`](Makefile) — 构建目标（`build` → `bin/medit` + `bin/medit-mcp`）
+- [`go.mod`](go.mod) — 模块与依赖
+- [`install.sh`](install.sh) — 安装脚本
+- [`requirements.txt`](requirements.txt) — Python 侧依赖（OCR/集成脚本）
+- [`cmd/medit-mcp/main.go`](cmd/medit-mcp/main.go) — MCP server 实现（8 个工具、HLO 脚本与真值表解析）
+
+## 已知限制
+
+- `medit_pico`、`medit_grade`、`medit_anno2ppt` 是 Phase 3 占位实现，返回值固定或不完整，不可用于生产判定。
+- `medit_hlo_corr` 的工具描述称写 SQLite 与 `MEMORY.md`，而 CLI 侧对应实现（`cmd/medit/commands/hlo.go`）仍为 stub；实际副作用取决于外部 `hlo_nlu_v2.py`，调用前请自行确认。
+- README 只描述「核心医学检索与评级 Tool（3 源）」，未提及 4 个 HLO 工具；以本清单的 8 个工具为准。
+
+## 许可证
+
+- SPDX 标识符：`LicenseRef-via54Lab-SAL-Copyleft-NoClaudeCode-1.0`
+- 全文：[`LICENSE`](LICENSE)（本仓库根目录；以上述标识符为准）
+- 商用/二次分发前请阅读 `LICENSE` 全文，注意其中对特定 AI 编码助手的使用限制条款。

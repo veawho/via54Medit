@@ -173,10 +173,14 @@ medit version
 
 ## 🤖 AI Agent 与 MCP 接入 / MCP Integration
 
-内置标准 Stdio MCP 服务器（`bin/medit-mcp`），提供核心医学检索与评级 Tool（3 源）：
-Built-in Stdio MCP server (`bin/medit-mcp`) exposing core medical retrieval & grading tools (3 sources):
+内置标准 Stdio MCP 服务器（`bin/medit-mcp`，运行 `make build` 生成），共 8 个 Tool：4 个核心医学检索与评级 Tool（3 源）+ 4 个 HLO 工具：
+Built-in Stdio MCP server (`bin/medit-mcp`, built via `make build`) exposing 8 tools: 4 core medical retrieval & grading tools (3 sources) plus 4 HLO tools:
 
-* `medit_ask` / `medit_pico` / `medit_grade` / `medit_anno2ppt`
+* 核心检索与评级：`medit_ask` / `medit_pico` / `medit_grade` / `medit_anno2ppt`
+* HLO 工具：`medit_hlo_ask`（一句话自然语言入口，14 意图路由）/ `medit_hlo_truth`（HLO 字段真值表查询，160 Row DOI + Author ground truth）/ `medit_hlo_audit`（32 Producer 白名单 PDF 真伪审计，179 PDF 分类）/ `medit_hlo_corr`（自然语言修正入库，写 SQLite 并更新 MEMORY.md）
+
+> [!IMPORTANT]
+> **HLO 的 4 个工具依赖仓库外资源，克隆后必须先配置，否则调用即失败**：需外部 Python 脚本 `hlo_nlu_v2.py`（查找顺序 `$HLO_DIR/hlo_nlu_v2.py` → `$HOME/HLO_design/hlo_nlu_v2.py` → `./hlo_nlu_v2.py`；解释器优先 `$HLO_PYTHON`，否则回落系统 `python3.11`），以及由该脚本自管的 SQLite 库与真值表 `$VIA54_LIT_TRUTH_PATH`（默认 `~/.via54medit/cache/lit_truth.json`）。注意 `~/.via54medit/` 属 HLO 侧，与 medit 自身的 `~/.medit/` 相互独立。
 
 ```json
 {
