@@ -34,7 +34,7 @@
 
 ## 关键 CSV 更新
 
-`/Users/david/Desktop/TMA_文献整理/_citation_table/tma_citation_table.csv`
+`<USER_HOME>/Desktop/TMA_文献整理/_citation_table/tma_citation_table.csv`
 
 8 行 D_ppt_content 更新 (匹配新 PDF):
 - 3,1 Walport Pt 1 → 补体三条途径 classical lectin alternative C3

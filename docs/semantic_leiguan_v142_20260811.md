@@ -2,7 +2,7 @@
 
 **日期**: 2026-08-11 18:25 CST
 **项目**: 雷管方案_文献整理
-**输出**: `/Users/david/Desktop/雷管方案_文献整理/_3_highlight_semantic_v142/`
+**输出**: `<USER_HOME>/Desktop/雷管方案_文献整理/_3_highlight_semantic_v142/`
 **模式**: line (细黄线, 不遮字)
 **workers**: 4
 

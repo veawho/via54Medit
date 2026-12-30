@@ -35,7 +35,7 @@ if '检索' in text or '想找什么' in text or 'Advanced Search' in text:
     # 假文件
 ```
 
-**解决**：用户提供真实文件 `/Users/david/.hermes/cache/documents/doc_*/共识_2025版_...pdf` → 复制到 P25-2/P30-2/P9-5。
+**解决**：用户提供真实文件 `<USER_HOME>/.hermes/cache/documents/doc_*/共识_2025版_...pdf` → 复制到 P25-2/P30-2/P9-5。
 
 ### 2. CHEST Cloudflare 阻断（2026-08-10 实测）
 

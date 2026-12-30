@@ -83,9 +83,9 @@ sensenova 高度不确定, 每次返回不同结果. 加 MD5 cache:
 
 ## 文件
 
-- `/Users/david/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py` v1.3
-- `/Users/david/Desktop/developments/via54Medit/scripts/spot_check_semantic_highlights.py` 验证工具
-- 输出: `/Users/david/Desktop/TMA_文献整理/_3_highlight_semantic/`
+- `<USER_HOME>/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py` v1.3
+- `<USER_HOME>/Desktop/developments/via54Medit/scripts/spot_check_semantic_highlights.py` 验证工具
+- 输出: `<USER_HOME>/Desktop/TMA_文献整理/_3_highlight_semantic/`
   - `Pn-x_semantic_highlight.pdf` - 实际 PDF with 下划线/边框
   - `_spot_check_log.json` - 全部 Pn-x 高亮 detail
   - `_spot_check_imgs/Pn-x/page_NN.jpg` - 渲染 jpg 供肉眼检查

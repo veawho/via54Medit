@@ -10,7 +10,7 @@ This reference is the decision matrix: do I make a new **skill** (if/else flow) 
 
 | Symptom in user feedback | Wrong fix (if/else skill) | Right fix (algorithm) |
 |---|---|---|
-| "I want X, not Y" (location / path) | `if path.startswith('/Users/david/Desktop/雷管方案_PDFs_复现'): replace_with('_literature_citation_index/')` | `project_layout_resolver(role='source_of_truth', intent='cite_for_publication')` → PageRank on `project_layout.json` |
+| "I want X, not Y" (location / path) | `if path.startswith('<USER_HOME>/Desktop/雷管方案_PDFs_复现'): replace_with('_literature_citation_index/')` | `project_layout_resolver(role='source_of_truth', intent='cite_for_publication')` → PageRank on `project_layout.json` |
 | "I want X, not Y" (action) | `if action == 'A': do_B()` | `medit_decide_correction(project, action)` → Bayesian Beta + fuzzy match on past outcomes |
 | "I want X, not Y" (format) | `re.sub(r'pattern', 'replacement', text)` | `medit_parse_instruction(text)` → Self-Consistency 3-vote + heuristic fallback |
 | Same correction needed 3+ times in a session | write it down as a constraint | feed it into trainset via `medit_record_outcome` |

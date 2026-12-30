@@ -3,7 +3,7 @@
 实战日期: 2026-08-07
 场景: 用户从飞书群 (医学AI-2026, oc_ae8f97997f6a4e7ced732d0609808760) @bot 传 PPT 附件
 项目: TMA临床路径的诊断与鉴别 (33 页)
-PPT 路径: /Users/david/Desktop/TMA_文献整理/TMA临床路径的诊断与鉴别.pptx (13.7 MB)
+PPT 路径: <USER_HOME>/Desktop/TMA_文献整理/TMA临床路径的诊断与鉴别.pptx (13.7 MB)
 
 ## 1. 飞书群附件下载 SOP
 
@@ -11,7 +11,7 @@ PPT 路径: /Users/david/Desktop/TMA_文献整理/TMA临床路径的诊断与鉴
 
 ```bash
 # ❶ 绝对路径 (报 234001 validation error)
-lark-cli im +messages-resources-download --output /Users/david/...
+lark-cli im +messages-resources-download --output <USER_HOME>/...
 
 # ❷ 用 lark-cli api GET /im/v1/files/{key} (报 234008 app is not the resource sender)
 #    bot 不是上传者, 拿不到 user 上传的文件
@@ -30,7 +30,7 @@ lark-cli im +chat-messages-list --chat-id oc_ae8f97997f6a4e7ced732d0609808760 --
 # 输出 file_key: file_v3_0014b_xxx
 
 # 3. cd 到项目目录, 用相对 --output
-cd /Users/david/Desktop/TMA_文献整理
+cd <USER_HOME>/Desktop/TMA_文献整理
 lark-cli im +messages-resources-download \
     --message-id om_x100b686d80e710a0c4910428791963b \
     --file-key file_v3_0014b_77413c1e-e695-4abd-bd48-eb20f5f3c35g \
@@ -45,7 +45,7 @@ lark-cli im +messages-resources-download \
   "ok": true,
   "identity": "bot",
   "data": {
-    "saved_path": "/Users/david/Desktop/TMA_文献整理/TMA临床路径的诊断与鉴别.pptx",
+    "saved_path": "<USER_HOME>/Desktop/TMA_文献整理/TMA临床路径的诊断与鉴别.pptx",
     "size_bytes": 13708478
   }
 }
@@ -98,7 +98,7 @@ for i, slide in enumerate(prs.slides, 1):
 ```python
 import subprocess, os, time
 
-OUT_DIR = "/Users/david/Desktop/TMA_文献整理/_ppt_renders"
+OUT_DIR = "<USER_HOME>/Desktop/TMA_文献整理/_ppt_renders"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def run_osascript(script):

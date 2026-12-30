@@ -32,7 +32,7 @@
 ```python
 import subprocess
 
-LARK = '/Users/david/.hermes/node/bin/lark-cli'
+LARK = '<USER_HOME>/.hermes/node/bin/lark-cli'
 TOKEN = 'YOUR_SPREADSHEET_TOKEN'
 SHEET = 'Sheet1'
 

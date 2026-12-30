@@ -202,7 +202,7 @@ v3 FINAL 规范第 153 行要求「禁止高亮: 标题、作者、文献信息�
 修复后实测：
 
 ```
-$ python3 scripts/via54_rules.py check "/Users/david/Desktop/TMA_文献整理"
+$ python3 scripts/via54_rules.py check "<USER_HOME>/Desktop/TMA_文献整理"
 ✅ 总体: 7/7 步通过, 0 个 issue
 ```
 

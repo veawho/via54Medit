@@ -1812,7 +1812,7 @@ python-pptx 三条通道从代码里**物理删除** —— 不是"禁用", 而�
   同目录 9 个兄弟文件都写 `os.path.dirname(os.path.abspath(__file__))`, 已统一。
   同文件的 `WORK` 数据目录也改为环境变量可覆盖(`RSV_HL_WORK`), 默认值保持不变,
   沿用 `scripts/tma_*.py` 的既有约定。
-- **`verify_sandbox_interceptor.py` 写死了用户名**(`/Users/david/.hermes/...`)→ 改为
+- **`verify_sandbox_interceptor.py` 写死了用户名**(`<USER_HOME>/.hermes/...`)→ 改为
   `HERMES_VIA54_DIR` 可覆盖 + `~` 展开; 顺手删掉从未使用的 `from pathlib import Path`。
 
 ### Added
@@ -1978,7 +1978,7 @@ v3 FINAL 规范第 153 行要求「禁止高亮: 标题、作者、文献信息�
   "缺 28 个"和"多 12 个"。新增 `_expand_pn_x_name()` 把合并目录名
   (`P11-2_P12-1_P22-2_P25-8`) 展开成它代表的 Pn-x 集合, Step 4/5 改按文献比较;
   `_count_pn_x()` 保留为 `_count_literatures()` 的兼容包装并标注 deprecated。
-  - 修复后实测: `python3 scripts/via54_rules.py check "/Users/david/Desktop/TMA_文献整理"`
+  - 修复后实测: `python3 scripts/via54_rules.py check "<USER_HOME>/Desktop/TMA_文献整理"`
     → **✅ 7/7 步通过, 0 个 issue**, 即 TMA 本来就是 7/7, 与文档原先的声明一致。
 
 ### Removed
@@ -2109,7 +2109,7 @@ v3 FINAL 规范第 153 行要求「禁止高亮: 标题、作者、文献信息�
 - **死桩**: `stubs.go` 的 `anno2pptCmdStub` 从未被注册（`medit anno2ppt-old-stub` 报
   unknown command），其自身注释已写明"已被 anno2ppt.go 真实实现取代"。已删除。
 - **生成物入库**: `scripts/multi_project_diff.py` 的输出路径原先硬编码为本机绝对路径
-  `/Users/david/.../docs/`，换机器或 CI 上会写到不存在的位置；且每跑一次就往 `docs/` 里
+  `<USER_HOME>/.../docs/`，换机器或 CI 上会写到不存在的位置；且每跑一次就往 `docs/` 里
   新增一份快照，已累积 13 个入库。改为仓库相对的 `docs/multi_project_diff/`，该目录已进
   `.gitignore`；13 个历史快照移除（可从 git 历史找回）。
 

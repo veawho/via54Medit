@@ -1,7 +1,7 @@
 # PaddleOCR PDF 页解析脚本
 
 ## 位置
-`/Users/david/Desktop/developments/via54Medit/scripts/paddleocr_pdf_page.py`
+`<USER_HOME>/Desktop/developments/via54Medit/scripts/paddleocr_pdf_page.py`
 
 ## 调用方式
 ```bash
@@ -42,7 +42,7 @@ export VIA54_OCR_PYTHON=/path/to/python   # 该解释器必须已装 paddleocr
 
 ## 已知问题
 - 模型首次加载较慢（~10s 下载 4 个模型, ~180MB）
-- 缓存路径: `/Users/david/.paddlex/official_models/`
+- 缓存路径: `<USER_HOME>/.paddlex/official_models/`
 - 输出坐标是 200 DPI 渲染图坐标, 不是 PDF 原生坐标, 需要缩放
 
 ## 通过 medit CLI 调用

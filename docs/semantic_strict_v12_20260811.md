@@ -81,5 +81,5 @@ P3-1 title 部分 (y=91, 138, 172) **正确未高亮**.
 `d1a0426` (initial) → 改进 v1.2 (待 commit)
 
 文件位置:
-- `/Users/david/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py`
-- 输出: `/Users/david/Desktop/TMA_文献整理/_3_highlight_semantic/`
+- `<USER_HOME>/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py`
+- 输出: `<USER_HOME>/Desktop/TMA_文献整理/_3_highlight_semantic/`

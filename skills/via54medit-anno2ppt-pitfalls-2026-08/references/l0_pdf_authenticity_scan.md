@@ -55,7 +55,7 @@ Veeva Vault (P15-1/P16-1/P17-1/P24-4/P31-2/P33-9), Adobe InDesign (P13-1/P30-9/P
 ## 实现位置
 
 ```
-/Users/david/Desktop/developments/via54Medit/
+<USER_HOME>/Desktop/developments/via54Medit/
 ├── internal/anno2ppt/
 │   ├── l0_verify.go        (280 行, 4 维算法)
 │   └── l0_verify_test.go   (9 案例 / 9 PASS)

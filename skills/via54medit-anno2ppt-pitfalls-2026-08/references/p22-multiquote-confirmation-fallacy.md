@@ -68,7 +68,7 @@ Step 5: mmx vision 复核 1 次 (不再扩展)
 ```python
 import fitz
 
-doc = fitz.open('/Users/david/Desktop/雷管方案_文献整理/P22-2/P22-2_main_Chan_JHepatol_2025_HIMALAYA_AsianSubgroup.pdf')
+doc = fitz.open('<USER_HOME>/Desktop/雷管方案_文献整理/P22-2/P22-2_main_Chan_JHepatol_2025_HIMALAYA_AsianSubgroup.pdf')
 page = doc[0]
 
 # PPT 真正要求的应证: HIMALAYA + III期 + 中国人群

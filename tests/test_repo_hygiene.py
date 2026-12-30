@@ -220,12 +220,13 @@ class TestFitzImportForm(unittest.TestCase):
         offenders = []
         for root, dirs, files in os.walk(REPO):
             dirs[:] = [d for d in dirs
-                       if d not in IGNORE_DIRS and d not in {".git", "node_modules"}]
+                       if d not in IGNORE_DIRS and d not in {".git", "node_modules", ".venv", "venv", "env", "dist", "build"}]
             for fn in files:
                 if not fn.endswith(".py"):
                     continue
                 path = os.path.join(root, fn)
                 rel = os.path.relpath(path, REPO)
+                rel_norm = rel.replace(os.sep, "/")
                 try:
                     with open(path, encoding="utf-8") as f:
                         lines = f.read().split("\n")
@@ -242,13 +243,13 @@ class TestFitzImportForm(unittest.TestCase):
                         hit = True
                     if not hit:
                         continue
-                    if rel in self.BARE_FITZ_ALLOWED:
+                    if rel_norm in self.BARE_FITZ_ALLOWED:
                         continue
                     prev = lines[i - 1].strip() if i else ""
-                    if (rel.replace(os.sep, "/").startswith(self.FALLBACK_DIRS)
+                    if (rel_norm.startswith(self.FALLBACK_DIRS)
                             and prev.startswith("except ImportError")):
                         continue
-                    offenders.append(f"{rel}:{i + 1}  {line.strip()}")
+                    offenders.append(f"{rel_norm}:{i + 1}  {line.strip()}")
         return offenders
 
     def test_no_bare_fitz_import(self):

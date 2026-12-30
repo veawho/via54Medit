@@ -12,7 +12,7 @@
 
 ```bash
 # v3.9 的错误: 假设数据在 P3-2 同名目录
-ls /Users/david/Desktop/雷管方案_文献整理/P3-2/
+ls <USER_HOME>/Desktop/雷管方案_文献整理/P3-2/
 # → 2 个 PDF (都是卫健委政策文件)
 
 # PyMuPDF 搜 14.4
@@ -33,7 +33,7 @@ mmx vision describe --image /tmp/p3_2_page3.png --prompt "..."
 
 ```bash
 # 全目录搜 14.4 + 27 行癌肿关键词
-for p in /Users/david/Desktop/雷管方案_文献整理/P*/*.pdf; do
+for p in <USER_HOME>/Desktop/雷管方案_文献整理/P*/*.pdf; do
     doc = fitz.open(p)
     for i in range(len(doc)):
         t = doc[i].get_text()

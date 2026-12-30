@@ -106,7 +106,7 @@ mmx vision describe --image /tmp/p22_2_page8_v40.png \
 ## 5. P22-2 8 张 → 2 张 highlight 清理（用户硬规则 V4.18）
 
 ```bash
-cd /Users/david/Desktop/雷管方案_文献整理/_literature_citation_index/P5-18_P12-3_P13-3_P22-2_P24-2_P26-5_P27-5_P33-3_P33-7_P43-3_P43-6/
+cd <USER_HOME>/Desktop/雷管方案_文献整理/_literature_citation_index/P5-18_P12-3_P13-3_P22-2_P24-2_P26-5_P27-5_P33-3_P33-7_P43-3_P43-6/
 
 # 1. 备份 v3.9 到 _v39_deprecated/ (永久保留)
 mkdir -p _v39_deprecated

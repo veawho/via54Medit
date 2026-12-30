@@ -140,5 +140,5 @@ slide_num,mark_num,citation_text,d_content_provisional
 
 - 主脚本: `~/.medit/scripts/{expand_slide_for_visibility,export_ppt_to_images,analyze_ppt_citations}.py`
 - 测试: `~/.medit/tests/test_ppt_citation_rules.py`
-- 复用核心: `/Users/david/Desktop/developments/via54Medit/scripts/ppt_understand.py` (find_citation_marks_v2)
+- 复用核心: `<USER_HOME>/Desktop/developments/via54Medit/scripts/ppt_understand.py` (find_citation_marks_v2)
 - 算法沉淀: `~/.hermes/skills/via54medit-literature-dir-init/SKILL.md` v1.1.0

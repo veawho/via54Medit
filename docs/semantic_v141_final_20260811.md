@@ -2,7 +2,7 @@
 
 **日期**: 2026-08-11 18:00 CST
 **项目**: TMA_文献整理
-**输出**: `/Users/david/Desktop/TMA_文献整理/_3_highlight_semantic_v141/`
+**输出**: `<USER_HOME>/Desktop/TMA_文献整理/_3_highlight_semantic_v141/`
 
 ---
 

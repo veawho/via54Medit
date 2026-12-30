@@ -39,7 +39,7 @@
 # 飞书B列正确性自动检查
 import subprocess, json
 
-lark_cli = '/Users/david/.hermes/node/bin/lark-cli'
+lark_cli = '<USER_HOME>/.hermes/node/bin/lark-cli'
 TOKEN = 'YOUR_SPREADSHEET_TOKEN'
 
 result = subprocess.run([lark_cli, 'sheets', '+cells-get',

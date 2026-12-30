@@ -116,7 +116,7 @@ python3 scripts/ppt_expand.py render <output_expanded.pptx> <renders_dir> --dpi 
 # 一键跑全 PPT (生成 _vision_report.json + _ppt_renders/)
 python3 scripts/ppt_vision_analyze.py <project_dir> [--start 3] [--end 43] [--no-render]
 # 例:
-python3 scripts/ppt_vision_analyze.py /Users/david/Desktop/雷管方案_文献整理
+python3 scripts/ppt_vision_analyze.py <USER_HOME>/Desktop/雷管方案_文献整理
 ```
 
 **输出**:

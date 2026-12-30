@@ -26,12 +26,12 @@ PDF main: Zeng H, JNCC 2024 (11 页)
 # Step 1: 列出当前 highlight 图
 import os, fitz
 
-pn_path = "/Users/david/Desktop/雷管方案_文献整理/_literature_citation_index/P3-3"
+pn_path = "<USER_HOME>/Desktop/雷管方案_文献整理/_literature_citation_index/P3-3"
 hl_files = sorted([f for f in os.listdir(pn_path) if 'highlight' in f.lower() and f.endswith('.jpg')])
 # 校准前: 3 张 [P3-3_page1_highlight.jpg, P3-3_page4_highlight.jpg, P3-3_page5_highlight.jpg]
 
 # Step 2: 用 PyMuPDF 搜 PPT 引用数据点
-pdf = "/Users/david/Desktop/雷管方案_文献整理/_literature_citation_index/P3-3/P3-3_main_Zeng_JNatlCancerCent_2024.pdf"
+pdf = "<USER_HOME>/Desktop/雷管方案_文献整理/_literature_citation_index/P3-3/P3-3_main_Zeng_JNatlCancerCent_2024.pdf"
 doc = fitz.open(pdf)
 
 data_points = ["14.4", "Liver", "Pancreas", "8.5"]

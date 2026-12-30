@@ -136,7 +136,7 @@
     (a) **main 满分 (>= 1.0)**: 隐藏所有 fallback/supplementary. 即 P5-7 main=1.0 ⭐满分 (Qin JAMAOncol 2023 RATIONALE-301) 即使有 Supplementary Content PDF, 也不显示附加材料. 满分=应证完整.
     (b) **main 足够但非满分 (0.7-1.0)**: 显示【🔄 附加材料】(main 已足够, 以下为补充). P5-8 main=0.73, 显示 3 个 fallback (同期发表 / 补充材料 / 附录).
     (c) **main 不足 (< 0.7)**: 显示【⚠️ Fallback 补充材料】(main 应证评分 X < 0.7, 启用 fallback 补强). P15-1 main=0.33 + P16-1 main=0.33 + P4-3 main=0.53 均触发 fallback.
-    (d) **scan_pn_x_dir v8.2 自动同步主目录 fb/sup**: 新增 src_base 参数. 当 lit_base 目录缺 _fallback_/_supp_ 文件时, 自动从主目录 (`/Users/david/Desktop/雷管方案_文献整理/Pn-x/`) 复制. 同步 manifest.fallback_pdfs 列表. 修复 P15-1/P16-1 主目录有 fb 但 lit_base 缺的 11 个 Pn-x.
+    (d) **scan_pn_x_dir v8.2 自动同步主目录 fb/sup**: 新增 src_base 参数. 当 lit_base 目录缺 _fallback_/_supp_ 文件时, 自动从主目录 (`<USER_HOME>/Desktop/雷管方案_文献整理/Pn-x/`) 复制. 同步 manifest.fallback_pdfs 列表. 修复 P15-1/P16-1 主目录有 fb 但 lit_base 缺的 11 个 Pn-x.
     修复: needs_fallback / show_supplementary 新增 is_full_score 检查. P3+P4+P5+P6+...+P43 H2-H161 全部 160 行验证通过 (满分行无 fb, 低分行有 fb).
 41. **🔥 H 列 v8.5 严格 PPT视觉 vs PDF高亮 双向对齐 (2026-08-02 用户硬规则)**: 之前 ④ 应证评分错误用 D 列元数据对齐. 正确流程:
     (a) **用户明确指令**: "必须PPT中引用标号位置 与 PDF中的highlight 两侧视觉对齐、文本对齐. 顺序: 一页PPT的slide 视觉识别 → 按引用序号拆分内容 → 按内容找PDF → 验证并highlight PDF → 修正表格. 多引用 1,2 必须拆分用对应序号的 PPT 内容分别去对应 main PDF 匹配. 从来没有说要用D列来对齐."
@@ -641,7 +641,7 @@ python3 scripts/via54.py diff                                       # 双项目�
 
 ### 6 步规则 vs 8 列 CSV (双项目验证)
 
-> ✅ **TMA 的 7/7 已于 2026-09-11 复现**（`scripts/via54_rules.py check "/Users/david/Desktop/TMA_文献整理"`）。
+> ✅ **TMA 的 7/7 已于 2026-09-11 复现**（`scripts/via54_rules.py check "<USER_HOME>/Desktop/TMA_文献整理"`）。
 > 此前一度只能报 2/7，**原因不是数据缺失，而是校验脚本的候选目录名过期**：TMA 的产物目录随文献数
 > 从 `…_96目录` 改名成了 `step3_pdf下载_106目录` / `step4_highlight_106目录_合并DOI`，而
 > `via54_rules.py` 里只写死了 `step3_pdf下载_160目录`（那是雷管方案的 160）与 `…_96目录_合并DOI`。

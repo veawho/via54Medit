@@ -74,8 +74,8 @@ python3.11 scripts/semantic_highlight_workflow.py --project 雷管方案
 
 ## 文件位置
 
-- 脚本: `/Users/david/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py`
-- 输出: `/Users/david/Desktop/TMA_文献整理/_3_highlight_semantic/`
+- 脚本: `<USER_HOME>/Desktop/developments/via54Medit/scripts/semantic_highlight_workflow.py`
+- 输出: `<USER_HOME>/Desktop/TMA_文献整理/_3_highlight_semantic/`
   - `Pn-x_semantic_highlight.pdf` - 实际 PDF with yellow line on bbox
   - `_semantic_summary.json` - 全部 55 plans 结果
 

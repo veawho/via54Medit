@@ -32,7 +32,7 @@ import subprocess, json
 
 def feishu_get_page_rows(page):
     r = subprocess.run([
-        '/Users/david/.hermes/node/bin/lark-cli', 'sheets', '+cells-get',
+        '<USER_HOME>/.hermes/node/bin/lark-cli', 'sheets', '+cells-get',
         '--spreadsheet-token', '<FEISHU_SHEET_TOKEN>',
         '--sheet-id', 'b03e59',
         '--range', f'A{page}:H161',

@@ -18,8 +18,8 @@
 ## 复现步骤
 
 ```bash
-TOOLKIT="/Users/david/Desktop/TMA_文献整理/_highlight_toolkit"
-HL="/Users/david/Desktop/TMA_文献整理/step4_highlight_106目录_合并DOI"
+TOOLKIT="<USER_HOME>/Desktop/TMA_文献整理/_highlight_toolkit"
+HL="<USER_HOME>/Desktop/TMA_文献整理/step4_highlight_106目录_合并DOI"
 
 # 1) 重跑全部 Pn-x(先清旧 annots 再生成, 逐个执行; 句子脚本在 scripts/)
 python3 "$TOOLKIT/rerun_all.py"

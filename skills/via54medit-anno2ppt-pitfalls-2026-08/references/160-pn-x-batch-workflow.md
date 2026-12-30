@@ -132,7 +132,7 @@ if fail:
 ## 调用
 
 ```bash
-cd /Users/david/Desktop/developments/via54Medit
+cd <USER_HOME>/Desktop/developments/via54Medit
 
 # 全量跑
 SKIP_SENSENOVA=1 python3.11 scripts/process_all_pn_x.py

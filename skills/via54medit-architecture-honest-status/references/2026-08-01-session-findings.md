@@ -50,7 +50,7 @@ medit anno2ppt confirm "中国肝癌5年生存率仅14.4%, 远低于其他癌种
 ## CLI 编译验证
 
 ```bash
-cd /Users/david/Desktop/developments/via54Medit
+cd <USER_HOME>/Desktop/developments/via54Medit
 go build -o /tmp/medit ./cmd/medit/
 go test ./internal/anno2ppt/ -v  # 9/9 PASS
 ```

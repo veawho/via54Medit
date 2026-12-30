@@ -1,6 +1,6 @@
 # TMA PPT 引用编号结构 (vision核对版, 2026-08-10)
 
-**来源**: 用vision_analyze逐页读取`/Users/david/Desktop/TMA_文献整理/_ppt_renders/slide_pp_NNN.jpg`
+**来源**: 用vision_analyze逐页读取`<USER_HOME>/Desktop/TMA_文献整理/_ppt_renders/slide_pp_NNN.jpg`
 **用途**: C列（标记）核查参照。python-pptx XML正则提取引用编号不可用。
 
 ## 已知真实引用结构
