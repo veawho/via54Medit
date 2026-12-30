@@ -70,36 +70,82 @@
 
 ---
 
-## 🚀 跨平台安装与部署 / Cross-platform Installation
+## 📦 安装与 MCP 客户端配置 / Cross-platform Install & MCP Client Setup
 
 支持 **Windows (amd64/arm64)**、**macOS (Apple Silicon / Intel)**、**Linux (amd64/arm64)**，纯 Go 静态编译（`CGO_ENABLED=0`），零系统动态库依赖。
-Supports Windows, macOS (Apple Silicon / Intel), Linux — pure-Go static binaries (`CGO_ENABLED=0`), no system dynamic-library dependencies.
 
-### 方式 A: 包管理器 / Package managers
+### 1. 安装（当前为源码编译）
 
-```powershell
-# Windows (Scoop)
-scoop bucket add veawho https://github.com/veawho/scoop-bucket
-scoop install medit
-```
-
-```bash
-# macOS / Linux (Homebrew)
-brew install veawho/tap/medit
-```
-
-### 方式 B: 预编译包 / Prebuilt binaries
-
-前往 [GitHub Releases](https://github.com/veawho/via54Medit/releases) 下载对应平台二进制（`.zip` / `.tar.gz`），解压后加入 `PATH`。
-Download platform binaries from GitHub Releases, extract and add to `PATH`.
-
-### 方式 C: 源码编译 / Build from source
+Scoop 桶（`veawho/scoop-bucket`）与 Homebrew tap（`veawho/homebrew-tap`）**尚未建立**，GitHub Releases 里也只有技能包、工作伙伴安装包与卸载器，**不含引擎二进制**，所以当前唯一可用的是源码编译：
 
 ```bash
 git clone https://github.com/veawho/via54Medit.git
 cd via54Medit
-make build        # 输出至 bin/medit 与 bin/medit-mcp
+make build        # 产出 bin/medit 与 bin/medit-mcp（Windows 自动带 .exe）
+
+# 或 go install（Go 1.26+，见 go.mod）
+go install github.com/veawho/via54Medit/cmd/medit@latest
+go install github.com/veawho/via54Medit/cmd/medit-mcp@latest
 ```
+
+`install.sh`（转发到 `scripts/install.sh`）是部署脚本：探测 Python 3.10+ 并调用 `scripts/bootstrap_device.py` 补齐运行环境，它不产出引擎二进制。
+
+### 2. Claude Code
+
+```bash
+# 最简：只挂 MCP 入口（LLM 凭据由 medit 自身配置提供）
+claude mcp add medit -- /absolute/path/via54Medit/bin/medit-mcp
+
+# 需要 MCP 层直接指定 LLM 时
+claude mcp add medit \
+  -e LLM_PROVIDER=deepseek \
+  -e DEEPSEEK_API_KEY=<YOUR_KEY> \
+  -- /absolute/path/via54Medit/bin/medit-mcp
+```
+
+### 3. Cursor / 通用客户端（`mcpServers`）
+
+```json
+{
+  "mcpServers": {
+    "medit": {
+      "command": "/absolute/path/via54Medit/bin/medit-mcp",
+      "args": [],
+      "env": {
+        "LLM_PROVIDER": "deepseek",
+        "LLM_MODEL": "<MODEL_NAME>",
+        "DEEPSEEK_API_KEY": "<YOUR_KEY>",
+        "HLO_DIR": "/absolute/path/to/hlo",
+        "VIA54_LIT_TRUTH_PATH": "/absolute/path/.via54medit/cache/lit_truth.json"
+      }
+    }
+  }
+}
+```
+
+`HLO_DIR` / `VIA54_LIT_TRUTH_PATH` 只有 4 个 HLO 工具需要；4 个核心检索与评级工具不用填任何 env。
+
+### 4. VS Code（GitHub Copilot）
+
+写进 `~/.copilot/mcp-config.json` 或工作区根目录的 `.mcp.json`（用 `mcpServers`）：
+
+```json
+{
+  "mcpServers": {
+    "medit": {
+      "command": "D:/work/via54Medit/bin/medit-mcp.exe",
+      "args": []
+    }
+  }
+}
+```
+
+### 5. 能力与权限
+
+- **网络**：PubMed / OpenAlex / Semantic Scholar 三源检索，以及 LLM 端点（HLO 侧另有 4 源适配）。缺 LLM 凭据时仍可检索，只是没有摘要与评级。
+- **文件系统**：写入 `~/.medit/`（引擎缓存与配置）与 `~/.via54medit/`（HLO 的 SQLite 与 `cache/lit_truth.json`），以及命令参数指定的导出目录（PPTX、引用卡片）。HLO 需要外部 `hlo_nlu_v2.py`（`$HLO_DIR`），缺失时 4 个 HLO 工具直接报错。
+- **凭据**：`LLM_API_KEY` / `DEEPSEEK_API_KEY` 等只经环境变量或 `~/.medit/` 配置读取；MCP 配置里请写 `<YOUR_KEY>` 占位，不要提交真实 token。
+- **默认写入位置**：`~/.medit/`、`~/.via54medit/`。
 
 ---
 
@@ -182,13 +228,7 @@ Built-in Stdio MCP server (`bin/medit-mcp`, built via `make build`) exposing 8 t
 > [!IMPORTANT]
 > **HLO 的 4 个工具依赖仓库外资源，克隆后必须先配置，否则调用即失败**：需外部 Python 脚本 `hlo_nlu_v2.py`（查找顺序 `$HLO_DIR/hlo_nlu_v2.py` → `$HOME/HLO_design/hlo_nlu_v2.py` → `./hlo_nlu_v2.py`；解释器优先 `$HLO_PYTHON`，否则回落系统 `python3.11`），以及由该脚本自管的 SQLite 库与真值表 `$VIA54_LIT_TRUTH_PATH`（默认 `~/.via54medit/cache/lit_truth.json`）。注意 `~/.via54medit/` 属 HLO 侧，与 medit 自身的 `~/.medit/` 相互独立。
 
-```json
-{
-  "mcpServers": {
-    "medit": { "command": "medit-mcp", "args": [] }
-  }
-}
-```
+> 客户端配置（Claude Code / Cursor / VS Code）见上方「📦 安装与 MCP 客户端配置」。
 
 ---
 
